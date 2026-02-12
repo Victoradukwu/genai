@@ -2,21 +2,18 @@
 
 This project converts plain-English questions into SQL, runs them on Postgres, and returns results using LangChain's `SQLDatabaseChain` with Google's Gemini.
 
-## Files
-- `main.py`: CLI entry to query Postgres via NL prompts
-- `requirements.txt`: Python dependencies
-- `.env.example`: Example env file with `GOOGLE_API_KEY`
 
 ## Prerequisites
 - Python 3.10+
 - A running Postgres instance with:
-  - DB: `genai`
-  - User: `victor`
-  - Password: `victor`
-  - Host: `localhost`
 - A Google Generative AI API key (`GOOGLE_API_KEY`)
 
 ## Setup
+- Clone the repo and switch to the directory
+- Create a virtual environment and activate it
+- install the dependencies: `pip install -r requirements.txt`
+- Copy the `.env.example` file. Rename it to `.env` and provide your own values
+- Start the Sreamlit server: `streamlit run main.py` and navigate to `http://localhost:8501/` on your browser
 ```bash
 # Create and activate a virtualenv (optional)
 python3 -m venv venv
@@ -30,17 +27,6 @@ cp .env.example .env
 # edit .env and set GOOGLE_API_KEY
 ```
 
-## Usage
-Ask a question about your database in plain English:
-```bash
-python main.py "How many rows are in the customers table?" --show-sql
-```
-
-Options:
-- `--db-name`, `--user`, `--password`, `--host`, `--port`: Override DB settings
-- `--model`: Gemini model (default `gemini-1.5-pro`)
-- `--temperature`: LLM temperature (default `0.0`)
-- `--show-sql`: Print the generated SQL statements
 
 ## Notes
 - The chain uses a query checker to reduce unsafe statements.

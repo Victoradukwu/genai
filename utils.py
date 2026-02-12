@@ -134,4 +134,5 @@ def fn(query):
     new_chain = SQLDatabaseChain.from_llm(
         llm=llm, db=db, verbose=True, use_query_checker=True, return_intermediate_steps=True, prompt=few_shot_prompt
     )
-    return new_chain.invoke({'query': query})
+    result = new_chain.invoke({"query": query})
+    return result.get("result")
